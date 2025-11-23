@@ -1,0 +1,281 @@
+// Breakpoints
+$breakpoints: (
+  mobile: 375px,
+  tablet-min: 768px,
+  tablet-max: 1439px,
+  desktop: 1440px,
+);
+
+// Mixin
+@mixin mq($device) {
+  @media (min-width: map-get($breakpoints, $device)) {
+    @content;
+  }
+}
+
+@mixin mq-between($min, $max) {
+  @media (min-width: map-get($breakpoints, $min)) and (max-width: map-get($breakpoints, $max)) {
+    @content;
+  }
+}
+
+// Fonts
+$font-size-base: 13px;
+$font-family: "Barlow Semi Condensed", sans-serif;
+$font-semi-medium: 500;
+$font-semi-bold: 600;
+
+// Color
+$black: #121212;
+$dark-blue: #19202d;
+$white: #fff;
+$grey100: #e7eaee;
+$grey200: #cfcfcf;
+$grey400: #676d7e;
+$grey500: #48556a;
+$purple50: #ede4ff;
+$purple300: #a775f1;
+$purple500: #733fc8;
+
+// Spacing
+$space50: 0.307rem; // 4px
+$space100: 0.615rem; // 8px
+$space200: 1.23rem; // 16px
+$space300: 1.846rem; //24px
+$space400: 2.461rem; // 32px
+$space500: 3.076rem; // 40px
+
+html {
+  font-size: $font-size-base;
+}
+
+body {
+  font-size: 1rem;
+  font-family: $font-family;
+  font-weight: $font-semi-medium;
+  background-color: $grey100;
+  line-height: 1;
+}
+
+main {
+  display: flex;
+  justify-content: center;
+}
+
+.wrapper {
+  max-width: 23.46rem;
+  width: 100%;
+  padding: 5.615rem 0;
+
+  @include mq-between(tablet-min, tablet-max) {
+    max-width: 49.76rem;
+  }
+
+  @include mq(desktop) {
+    max-width: 85.69rem;
+    padding: 17.61rem 0;
+  }
+}
+
+.grid {
+  display: grid;
+  gap: $space400;
+  grid-template-columns: 1fr;
+
+  @include mq(tablet-min) {
+    & > .card:nth-child(1) {
+      grid-area: card-purple;
+    }
+
+    & > .card:nth-child(2) {
+      grid-area: card-grey;
+    }
+
+    & > .card:nth-child(3) {
+      grid-area: card-white1;
+    }
+
+    & > .card:nth-child(4) {
+      grid-area: card-black;
+    }
+    & > .card:nth-child(5) {
+      grid-area: card-white2;
+    }
+  }
+
+  @include mq-between(tablet-min, tablet-max) {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas:
+      "card-purple card-purple"
+      "card-grey card-white1"
+      "card-black card-black"
+      "card-white2 card-white2";
+  }
+
+  @include mq(desktop) {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas:
+      "card-purple card-purple card-grey card-white2"
+      "card-white1 card-black card-black card-white2";
+    gap: $space300 $space400;
+  }
+}
+
+.cards {
+}
+
+.card-purple,
+.card-black {
+  .card__profile-image {
+    width: 32px;
+    margin-left: -0.153rem;
+    margin-right: -0.153rem;
+  }
+}
+
+.card-purple {
+  background-color: $purple500;
+
+  @include mq(tablet-min) {
+    background-image: url(../images/bg-pattern-quotation.svg);
+    background-repeat: no-repeat;
+    background-position: right 4.615rem top;
+  }
+
+  img {
+    border: 2px solid $purple300;
+  }
+
+  .card__profile-name {
+    color: $white;
+  }
+
+  .card__profile-status {
+    color: $purple50;
+  }
+
+  .card__profile-title {
+    color: $white;
+  }
+
+  .card__profile-content {
+    color: $purple50;
+  }
+}
+
+.card-grey {
+  background-color: $grey500;
+
+  .card__profile-name {
+    color: $white;
+  }
+
+  .card__profile-status {
+    color: $grey200;
+  }
+
+  .card__profile-title {
+    color: $white;
+  }
+
+  .card__profile-content {
+    color: $grey100;
+  }
+}
+
+.card-white1,
+.card-white2 {
+  background-color: $white;
+
+  .card__profile-name {
+    color: $grey500;
+  }
+
+  .card__profile-status {
+    color: $grey400;
+  }
+
+  .card__profile-title {
+    color: $grey500;
+  }
+
+  .card__profile-content {
+    color: $grey400;
+  }
+}
+
+.card-black {
+  background-color: $black;
+
+  img {
+    border: 2px solid $purple500;
+  }
+
+  .card__profile-name {
+    color: $white;
+  }
+
+  .card__profile-status {
+    color: $white;
+  }
+
+  .card__profile-title {
+    color: $grey200;
+  }
+
+  .card__profile-content {
+    color: $grey100;
+  }
+}
+
+.card {
+  border-radius: 0.615rem;
+  padding: 2.4rem 2.461rem;
+  display: flex;
+  flex-direction: column;
+  gap: $space200;
+  box-shadow: 0px 20px 50px $grey400;
+}
+
+.card__profile {
+  display: flex;
+
+  gap: 1.307rem;
+}
+
+.card__profile-image {
+  width: 28px;
+  display: block;
+
+  img {
+    border-radius: 50%;
+  }
+}
+
+.card__profile-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.307rem;
+}
+
+.card__profile-name {
+  line-height: 1.1;
+}
+
+.card__profile-status {
+  font-size: 0.846rem;
+  line-height: 1;
+}
+
+.card__profile-title {
+  font-size: 1.538rem;
+  font-weight: $font-semi-bold;
+  line-height: 1.2;
+}
+
+.card__profile-content {
+  p {
+    line-height: 1.4;
+    letter-spacing: 0.007rem;
+  }
+}
